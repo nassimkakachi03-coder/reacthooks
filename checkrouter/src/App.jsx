@@ -1,7 +1,9 @@
 import { useState, useMemo } from "react";
+import { Routes, Route } from "react-router";
 import MovieForm from "./components/MovieForm";
 import MovieFilter from "./components/MovieFilter";
 import MovieList from "./components/MovieList";
+import MovieDetail from "./components/MovieDetail";
 import "./App.css";
 
 function App() {
@@ -12,6 +14,7 @@ function App() {
       description: "Un film de science-fiction sur les rêves et la réalité",
       posterURL: "https://via.placeholder.com/200x300?text=Inception",
       note: 8.8,
+      trailerURL: "https://www.youtube.com/embed/YoHD9XEInc0",
     },
     {
       id: 2,
@@ -19,6 +22,7 @@ function App() {
       description: "Batman affonte le Joker dans ce thriller sombre",
       posterURL: "https://via.placeholder.com/200x300?text=Dark+Knight",
       note: 9.0,
+      trailerURL: "https://www.youtube.com/embed/EXeTwQWrcwY",
     },
     {
       id: 3,
@@ -26,6 +30,7 @@ function App() {
       description: "Une mission spatiale pour sauver l'humanité",
       posterURL: "https://via.placeholder.com/200x300?text=Interstellar",
       note: 8.6,
+      trailerURL: "https://www.youtube.com/embed/zSWdZVtXT7E",
     },
   ]);
 
@@ -62,26 +67,34 @@ function App() {
       </header>
 
       <main className="app-main">
-        <div className="add-movie-section">
-          <MovieForm onAddMovie={handleAddMovie} />
-        </div>
+        <Routes>
+          <Route path="/" element={
+            <>
+              <div className="add-movie-section">
+                <MovieForm onAddMovie={handleAddMovie} />
+              </div>
 
-        <div className="filter-movies-section">
-          <MovieFilter
-            titleValue={titleFilter}
-            ratingValue={ratingFilter}
-            onTitleChange={setTitleFilter}
-            onRatingChange={setRatingFilter}
-          />
-        </div>
+              <div className="filter-movies-section">
+                <MovieFilter
+                  titleValue={titleFilter}
+                  ratingValue={ratingFilter}
+                  onTitleChange={setTitleFilter}
+                  onRatingChange={setRatingFilter}
+                />
+              </div>
 
-        <div className="movies-section">
-          <h2>
-            Résultats ({filteredMovies.length} film
-            {filteredMovies.length !== 1 ? "s" : ""})
-          </h2>
-          <MovieList movies={filteredMovies} onDelete={handleDeleteMovie} />
-        </div>
+              <div className="movies-section">
+                <h2>
+                  Résultats ({filteredMovies.length} film
+                  {filteredMovies.length !== 1 ? "s" : ""})
+                </h2>
+                <MovieList movies={filteredMovies} onDelete={handleDeleteMovie} />
+              </div>
+            </>
+          } />
+          
+          <Route path="/movie/:id" element={<MovieDetail movies={movies} />} />
+        </Routes>
       </main>
     </div>
   );

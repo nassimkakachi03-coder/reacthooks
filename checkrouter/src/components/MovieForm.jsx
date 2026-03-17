@@ -6,6 +6,7 @@ function MovieForm({ onAddMovie }) {
     description: "",
     posterURL: "",
     note: "",
+    trailerURL: "",
   });
 
   const [errors, setErrors] = useState({});
@@ -37,6 +38,9 @@ function MovieForm({ onAddMovie }) {
     if (!formData.posterURL.trim()) {
       newErrors.posterURL = "L'URL du poster est requise";
     }
+    if (!formData.trailerURL.trim()) {
+      newErrors.trailerURL = "L'URL de la bande-annonce est requise";
+    }
     if (!formData.note || formData.note < 0 || formData.note > 10) {
       newErrors.note = "La note doit être entre 0 et 10";
     }
@@ -58,6 +62,7 @@ function MovieForm({ onAddMovie }) {
       description: formData.description,
       posterURL: formData.posterURL,
       note: parseFloat(formData.note),
+      trailerURL: formData.trailerURL,
     });
 
     // Réinitialiser le formulaire
@@ -66,6 +71,7 @@ function MovieForm({ onAddMovie }) {
       description: "",
       posterURL: "",
       note: "",
+      trailerURL: "",
     });
     setErrors({});
   };
@@ -117,6 +123,22 @@ function MovieForm({ onAddMovie }) {
         />
         {errors.posterURL && (
           <span className="error-message">{errors.posterURL}</span>
+        )}
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="trailerURL">URL de la Bande-annonce:</label>
+        <input
+          id="trailerURL"
+          type="text"
+          name="trailerURL"
+          value={formData.trailerURL}
+          onChange={handleChange}
+          placeholder="https://www.youtube.com/embed/..."
+          className="form-input"
+        />
+        {errors.trailerURL && (
+          <span className="error-message">{errors.trailerURL}</span>
         )}
       </div>
 
